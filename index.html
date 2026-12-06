@@ -69,6 +69,7 @@ section{padding:2.6rem 0 .6rem;border-bottom:1px dashed #22365a}
 h2{margin:0 0 .9rem;font-size:clamp(1.4rem,3.6vw,1.9rem);line-height:1.3;font-weight:900}
 h2 small{font-size:.9rem;font-weight:400;color:var(--dim);margin-left:.4rem}
 h3{margin:1.8rem 0 .6rem;font-size:1.15rem;font-weight:700}
+h3>small{font:400 .8rem/1.4 var(--mono);color:var(--dim);margin-left:.4rem}
 p{margin:.6rem 0}
 .lead{font-size:1.06rem}
 .note{color:var(--dim);font-size:.92rem}
@@ -295,7 +296,7 @@ footer .last{font:400 .95rem/1.5 var(--mono);color:var(--text)}
     <li>공채는 월급과 승급 시험으로, 용역은 업체가 따 온 단가로, 협찬 분대는 협찬사의 홍보 영상으로, 지역대는 본업 사이사이의 소집 수당으로 삽니다. 같은 건을 나가도 손에 쥐는 것이 다릅니다.</li>
     <li>시민은 히어로를 별점과 영상으로 압니다. 출동 영상이 잘 퍼지면 협찬사가 웃고, 나쁘게 퍼지면 민원함이 두꺼워집니다.</li>
     <li>진짜 건은 드뭅니다. 그래도 옵니다. 연구단지의 높은 담 안에서, 가끔. 그때 모두가 S급을 찾습니다.</li>
-    <li>밤 근무가 끝나는 새벽 다섯 시, 청사 앞 국밥집이 문을 엽니다. 무전에서 못 한 말은 대개 거기서 나옵니다.</li>
+    <li>새벽 다섯 시, 청사 앞 국밥집이 문을 엽니다. 밤 근무를 마친 사람들이 모이고, 무전에서 못 한 말은 대개 거기서 나옵니다.</li>
   </ul>
 
   <h3>당신의 자리</h3>
@@ -439,8 +440,8 @@ footer .last{font:400 .95rem/1.5 var(--mono);color:var(--text)}
       <li class="person"><div class="photo"><img src="images/bin-jaehyeon.webp" alt="빈재현" width="640" height="640" loading="lazy"><span class="ch">본청</span></div><div class="txt"><b>빈재현</b><small>남, 30대 · 본청 평가 감독관</small><span>달마다 표를 들고 내려옵니다. 표는 정확합니다.</span><div class="more"><span class="job">달마다 야간 배정 기록</span><em class="say">"지부가 없어지는 게 아닙니다. 화면이 옮겨 가는 겁니다."</em></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
       <li class="person"><div class="photo"><img src="images/chae-hyeonseok.webp" alt="채현석" width="640" height="640" loading="lazy"><span class="ch">본청</span></div><div class="txt"><b>채현석</b><small>남, 40대 · 본청 순회 측정관</small><span>딱지를 매기는 사람.</span><div class="more"><span class="job">딱지와 다르게 보낸 건의 사유</span><em class="say">"재측정이요? 일정이… 내년 봄에 하루 비네요."</em></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
       <li class="person"><div class="photo"><img src="images/pi-yerin.webp" alt="피예린" width="640" height="640" loading="lazy"><span class="ch">협찬사</span></div><div class="txt"><b>피예린</b><small>여, 30대 · 도담페이 홍보팀장</small><span>건을 '회차'라고 부릅니다.</span><div class="more"><span class="job">배정 요청서</span><em class="say">"오늘은 그림 되는 걸로 두 건만 부탁드려요."</em></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
-      <li class="person"><div class="photo"><img src="images/tae-sangcheol.webp" alt="태상철" width="640" height="640" loading="lazy"><span class="ch">용역업체</span></div><div class="txt"><b>태상철</b><small>남, 50대 · 용역업체 현장 소장</small><span>계약 갱신 철마다 음료수 상자를 들고 옵니다.</span><div class="more"><span class="job">계약 평가의 확인 칸</span><em class="say">"우리 애들 잘 좀 봐 줘. 단가는 내가 어떻게 해 볼게."</em></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
-      <li class="person"><div class="photo blank void" style="--c:var(--out)"><b class="stamp">이미지 말소</b><span>전임 관제사 기록<br>사유: 개인 사정</span></div><div class="txt"><b>여섯 번째</b><small>30대 · 전임 관제사</small><span>석 달을 못 채우고 구청으로 옮겼습니다. 전화하면 받습니다.</span><div class="more"><span class="job">후임이 버티는지 먼저 문자</span><em class="say">"아, 일곱 번째세요? 잘 지내요, 저는. 밤에 잠을 자요."</em></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo"><img src="images/tae-sangcheol.webp" alt="태상철" width="640" height="640" loading="lazy"><span class="ch">용역업체</span></div><div class="txt"><b>태상철</b><small>남, 50대 · 용역업체 현장 소장</small><span>계약 갱신 철마다 음료수 상자를 들고 옵니다.</span><div class="more"><span class="job">계약 평가의 확인 칸</span><em class="say">"허허, 고생이 많네. 이거 하나 마셔. 근데 내년 단가가 말이야."</em></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo blank void" style="--c:var(--out)"><b class="stamp">이미지 말소</b><span>전임 관제사 기록<br>사유: 개인 사정</span></div><div class="txt"><b>여섯 번째</b><small>30대 · 전임 관제사</small><span>석 달을 못 채우고 구청으로 옮겼습니다. 전화하면 받습니다.</span><div class="more"><span class="job">후임이 버티는지 먼저 문자</span><em class="say">"솔직히 지금이 훨씬 나아요, 딱지는 떼면 끝이고 사유서도 없거든요."</em></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
       <li class="person"><div class="photo blank void" style="--c:var(--out)"><b class="stamp">영상 없음</b><span>단골 신고자 기록<br>음성만 접수</span></div><div class="txt"><b>둔산동 어르신</b><small>여, 70대 · 단골 신고자</small><span>밤마다 전화합니다. 목소리로만 나옵니다.</span><div class="more"><span class="job">밤마다 거는 신고</span><em class="say">"관제사 양반 바뀌었네. 목소리가 달라. 가로등이 또 깜빡거려."</em></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
     </ul>
   </div>
@@ -491,6 +492,25 @@ footer .last{font:400 .95rem/1.5 var(--mono);color:var(--text)}
     <div class="role"><b>콜센터에서 넘어온 사람</b><span>응대 요령 카드는 익숙하실 겁니다. 약관이 조금 다릅니다.</span></div>
     <div class="role"><b>그 밖의 누구든</b><span>근무 일지에 적는 대로입니다.</span></div>
   </div>
+
+  <h3>근무 요령</h3>
+  <ul class="plain">
+    <li>대사는 "큰따옴표", 행동은 *별표* 사이에 적습니다. 이름은 대화 프로필의 이름을 씁니다.</li>
+    <li>만나고 싶은 사람이나 취향은 일지의 지원 사유 칸에 적으면 됩니다.</li>
+    <li>권장 설정: 하이퍼챗 1.0, 최대 출력량 3배. 채팅방 메뉴에서 '유저 사칭 방지'를 켜 주세요.</li>
+    <li>로맨스는 원하실 때만 진전됩니다. 유저의 성별은 자유입니다.</li>
+  </ul>
+
+  <h3>단축어 <small>입력창에 /를 치면 고를 수 있습니다</small></h3>
+  <dl class="words">
+    <dt>/요약</dt><dd>지금까지의 줄거리와 현재 상황 정리</dd>
+    <dt>/사칭교정</dt><dd>AI가 내 대사나 행동을 대신 썼을 때</dd>
+    <dt>/뒷말</dt><dd>지부에 도는 뒷말 셋. 하나는 틀렸습니다</dd>
+    <dt>/다음근무</dt><dd>교대하고 다음 날 저녁 인계로</dd>
+    <dt>/명단</dt><dd>대기 명단과 서류함 펼쳐 보기</dd>
+    <dt>/한걸음</dt><dd>전개가 너무 빠르거나 다들 너무 순할 때</dd>
+    <dt>/쉬어가기</dt><dd>건 없이 한숨 돌리는 장면</dd>
+  </dl>
 </section>
 
 <section id="enter" class="enter">
