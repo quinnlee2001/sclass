@@ -59,8 +59,8 @@ nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;justify-content
 nav a{font:400 .85rem/1 var(--mono);text-decoration:none;padding:.45rem .65rem;border:1px solid var(--line);background:var(--bg);color:var(--dim)}
 nav a b{color:var(--text)}
 nav a:hover{border-color:var(--note);color:var(--text)}
-nav a.play{font:700 .85rem/1 "Gothic A1",sans-serif;background:#3a2326;color:#ffb3b3;border-color:#6b3439;border-radius:4px;cursor:not-allowed}
-nav a.play:hover{border-color:#6b3439;color:#ffb3b3}
+nav a.play{font:700 .85rem/1 "Gothic A1",sans-serif;background:#3a2326;color:#ffb3b3;border-color:#6b3439;border-radius:4px}
+nav a.play:hover{border-color:#ffb3b3;color:#fff}
 nav a.play small{font-size:.72rem;font-weight:400;margin-left:.4rem;color:#e7a1a1}
 section{scroll-margin-top:3.6rem}
 footer .hubline{margin:.2rem 0 0}
@@ -171,7 +171,8 @@ dl.words dt:first-of-type,dl.words dd:first-of-type{border-top:0}
 
 /* 입장 */
 .enter{text-align:center;border-bottom:0}
-.gobtn{display:inline-block;margin-top:.8rem;font:700 1.1rem/1 "Gothic A1",sans-serif;padding:.95rem 1.6rem;background:#2a3346;color:#aab4c6;border:1px solid #3b4760;border-radius:4px;cursor:not-allowed}
+.gobtn{display:inline-block;margin-top:.8rem;font:700 1.1rem/1 "Gothic A1",sans-serif;padding:.95rem 1.6rem;background:#3a2326;color:#ffb3b3;border:1px solid #6b3439;border-radius:4px;text-decoration:none}
+.gobtn:hover{border-color:#ffb3b3;color:#fff}
 footer{text-align:center;padding:1.6rem 1rem 2.4rem;color:var(--dim);font-size:.85rem;border-top:1px solid var(--line)}
 footer .last{font:400 .95rem/1.5 var(--mono);color:var(--text)}
 
@@ -273,7 +274,7 @@ body{text-align:justify}
   <a href="#stats"><b>기록</b> 숫자</a>
   <a href="#play"><b>조치</b> 할 일</a>
   <a href="#enter"><b>종결</b> 입장</a>
-  <a class="play" role="link" aria-disabled="true" title="아직 공개 전입니다">크랙에서 플레이<small>공개 예정</small></a>
+  <a class="play" href="https://crack.wrtn.ai/detail/6b164a6ac50d4b96966bc75c" target="_blank" rel="noopener">크랙에서 플레이 ▶</a>
 </nav>
 
 <main>
@@ -525,8 +526,8 @@ body{text-align:justify}
 <section id="enter" class="enter">
   <span class="step">08 · 종결</span>
   <h2>근무 시작</h2>
-  <p>아직 공개 전입니다. 인계 시각이 정해지면 이 단추가 켜집니다.</p>
-  <span class="gobtn" role="link" aria-disabled="true">인계 대기 중</span>
+  <p>크랙에서 플레이할 수 있습니다. 관제석은 비어 있습니다.</p>
+  <a class="gobtn" href="https://crack.wrtn.ai/detail/6b164a6ac50d4b96966bc75c" target="_blank" rel="noopener">관제석에 앉기</a>
 </section>
 
 </main>
