@@ -135,3 +135,11 @@ dialog.pm{border:var(--frame)}
    #b6c2dc / #0b1020 10.6 · #ff6b7f / #0b1020 6.9 · #1a0307 / #ff6b7f 7.2 (S 칩)
    #1a1003 / #f5a425 9.1 (단추·눌린 거르개)
    CAM·REC #eef0f6 / rgba(5,8,16,.8) 아래가 흰 그림이어도 10.1 */
+
+/* 인물 창의 등급 칩(공통 JS 2739e53의 data-c) */
+.pm .chips span[data-c$="급"]{font-family:var(--font-label);font-weight:700;letter-spacing:.04em;border-color:var(--gc,var(--line));color:var(--gc,var(--text));background:transparent}
+.pm .chips span[data-c="S급"]{--gc:var(--g-s);background:var(--g-s);color:#1a0307}
+.pm .chips span[data-c="A급"]{--gc:var(--g-a)}
+.pm .chips span[data-c="B급"]{--gc:var(--g-b)}
+.pm .chips span[data-c="C급"]{--gc:var(--g-c)}
+.pm .chips span[data-c="D급"]{--gc:var(--g-d)}
