@@ -59,13 +59,21 @@
   function visibleKeys() { return items.filter(function (li) { return !li.hidden; }).map(function (li) { return li.querySelector('[data-p]').getAttribute('data-p'); }); }
   function openP(k) {
     var p = P[k]; if (!p || !dlg) return; cur = k;
+    /* 인물 창(2026-12-09 총괄, 〈히어로 관리국〉 벤치마크 8-5): 왼쪽 카드 원본(자르지 않음)·얽힌 사람·넘김, 오른쪽 경로·이름·직함·나이·성별·굵은 한 줄·문단·성격 칩·표.
+       people[키]: name, path, role, age, sex(선택), line(굵은 한 줄), about(문단 2~4문장, 비밀 없이, 선택), chips[], rows[[머리,내용]],
+       ties[[키, 관계 한 줄]](선택, 누르면 그 사람 창), bond(선택, 처음 인연 예: "🔒 경계"), card(카드 원본 경로) */
     var rows = (p.rows || []).map(function (r) { return '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('');
-    dlg.innerHTML = '<div class="in"><div class="pic"><img src="' + esc(p.card) + '" alt="' + esc(p.name) + ' 인물 카드" width="1216" height="832"></div>' +
-      '<div class="txt"><div class="path">' + esc(p.path) + '</div><h3>' + esc(p.name) + '</h3><p class="ro">' + esc(p.role) + ' · ' + esc(p.age) + '</p>' +
-      '<p class="lead">' + esc(p.line) + '</p>' +
+    var ties = (p.ties || []).filter(function (t) { return P[t[0]]; }).map(function (t) {
+      return '<button type="button" data-p="' + esc(t[0]) + '">' + esc(P[t[0]].name) + (t[1] ? '<small>' + esc(t[1]) + '</small>' : '') + '</button>';
+    }).join('');
+    var meta = [p.role, p.age, p.sex].filter(Boolean).map(esc).join(' · ');
+    dlg.innerHTML = '<div class="in"><div class="pic"><img src="' + esc(p.card) + '" alt="' + esc(p.name) + ' 인물 카드" width="1216" height="832">' +
+      (ties ? '<div><div class="path">얽힌 사람</div><div class="ties">' + ties + '</div></div>' : '') +
+      '<div class="nav"><button type="button" data-step="-1">‹ 앞 사람</button><button type="button" data-step="1">다음 사람 ›</button></div></div>' +
+      '<div class="txt"><div class="path">' + esc(p.path) + '</div><h3>' + esc(p.name) + '</h3><p class="ro">' + meta + '</p>' +
+      '<p class="lead">' + esc(p.line) + '</p>' + (p.about ? '<p class="about">' + esc(p.about) + '</p>' : '') +
       '<div class="chips">' + (p.chips || []).map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('') + '</div>' +
-      '<table>' + rows + '</table>' +
-      '<div class="nav"><button type="button" data-step="-1">‹ 앞 사람</button><button type="button" data-step="1">다음 사람 ›</button></div></div></div>' +
+      '<table>' + rows + (p.bond ? '<tr><th>처음 인연</th><td class="bond">' + esc(p.bond) + '</td></tr>' : '') + '</table></div></div>' +
       '<button type="button" class="x" aria-label="닫기">✕</button>';
     dlg.setAttribute('aria-label', p.name);
     dlg.querySelector('.x').addEventListener('click', function () { dlg.close(); });
@@ -76,7 +84,7 @@
       });
     });
     if (!dlg.open) dlg.showModal();
-    dlg.querySelector('.txt').scrollTop = 0;
+    dlg.querySelector('.txt').scrollTop = 0; dlg.scrollTop = 0;
   }
   if (dlg) {
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
