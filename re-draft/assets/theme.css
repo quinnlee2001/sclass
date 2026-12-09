@@ -1,0 +1,137 @@
+/* S급은 오늘 연차입니다 RE · 작품 꼴 '야간 상황실' (제작가이드 8-5 '작품마다의 꼴').
+   공통 틀(crack-site.css) 다음에 부른다. 자리와 차례는 건드리지 않고 겉만 바꾼다.
+   짙은 남색 바탕 + 호박색 강조 + 하늘색 둘째 강조 하나. 고정폭 꼬리표, 주사선 바탕, 각진 칩,
+   인물 카드 위 CAM 번호, 근무 일지는 공문 서식 꼴, 등급 칩(S만 채움), 패마다 작은 색 표.
+   글자 대비는 이 파일 끝의 표(모두 4.5:1 이상). */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap");
+
+:root{
+  --bg:#0b1020; --panel:#131a2e; --panel2:#1a2340; --line:rgba(152,162,186,.2);
+  --text:#eef0f6; --muted:#98a2ba; --accent:#f5a425; --accent-ink:#1a1003; --accent2:#3ad0ff;
+  --font-head:"Black Han Sans","Noto Sans KR",sans-serif;
+  --font-label:"IBM Plex Mono","Noto Sans KR",monospace;
+  --label-track:.12em;
+  --radius:4px; --btn-radius:2px; --chip-radius:3px;
+  --frame:1px solid rgba(245,164,37,.35);
+  --head-mark:"▌";
+  --bg-art:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);
+  /* 등급 칩 */
+  --g-s:#ff6b7f; --g-a:#f5a425; --g-b:#3ad0ff; --g-c:#b6c2dc; --g-d:#98a2ba;
+  /* 패마다 작은 색 표(인물 카드의 패 색에서) */
+  --f-haeoreum:#4664aa; --f-contract:#e67d28; --f-dodam:#96c846; --f-reserve:#ebc83c; --f-agency:#96989e; --f-etc:#dca05a;
+}
+
+/* 페이지 쪽에 있던 것(전에는 index.html 안 <style>) */
+.imgmiss{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(135deg,var(--panel2),var(--panel));color:var(--muted);font-family:var(--font-label);font-size:.8rem;letter-spacing:.14em;text-align:center}
+.ends{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.ends li{background:var(--panel);border:1px solid var(--line);border-radius:var(--chip-radius);padding:.6rem .7rem;text-align:center}
+.ends small{display:block;font-family:var(--font-label);font-size:.74rem;letter-spacing:.14em;color:var(--accent)}
+.ends span{display:block;font-size:.92rem;line-height:1.4}
+@media (max-width:640px){.ends{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero .logo{height:auto}
+
+/* 머리 띠와 첫 화면 */
+.topbar{border-bottom-color:rgba(245,164,37,.28)}
+.brand small{font-family:var(--font-label);letter-spacing:.14em}
+.hero figure{position:relative}
+.hero figure::before{content:"● REC" / "";position:absolute;left:12px;top:12px;z-index:1;padding:.15rem .5rem;font-family:var(--font-label);font-size:.72rem;letter-spacing:.14em;color:#eef0f6;background:rgba(5,8,16,.8);border-radius:var(--chip-radius)}
+.hero figcaption b{font-family:var(--font-head)}
+.strip b{font-family:var(--font-label);font-weight:500;letter-spacing:.04em}
+.strip b::before{content:"[" / "";color:var(--muted);margin-right:.12em}
+.strip b::after{content:"]" / "";color:var(--muted);margin-left:.12em}
+
+/* 절 머리 */
+.sec-head .idx{color:var(--accent2)}
+.sec-head h2::before{margin-right:.3em;font-family:var(--font-body);font-size:.6em;vertical-align:.15em}
+.sec-head h2{text-align:left}
+
+/* 안내 상자: 상황실 화면 꼴(모서리 눈금) */
+.box{border-radius:var(--radius)}
+.box:not(.fac):not(.role-card){
+  background:
+    linear-gradient(var(--accent),var(--accent)) left top/12px 1px no-repeat,
+    linear-gradient(var(--accent),var(--accent)) left top/1px 12px no-repeat,
+    linear-gradient(var(--accent),var(--accent)) right bottom/12px 1px no-repeat,
+    linear-gradient(var(--accent),var(--accent)) right bottom/1px 12px no-repeat,
+    var(--panel);
+}
+.box .k{letter-spacing:.12em}
+.callout{border-left-color:var(--accent2)}
+.tag{font-family:var(--font-body)}
+
+/* 패마다 작은 색 표: 해오름 남색·흰 테, 용역 주황·검정, 도담 연두·검정, 지역대 노랑, 특안청 회색, 주민 호박 */
+.people li[data-f] .tag::before,.filters button[data-f]:not([data-f=all])::before{
+  content:"";display:inline-block;width:9px;height:9px;flex:none;border-radius:1px;vertical-align:.02em;margin-right:.35rem;
+  background:var(--fm,var(--muted));box-shadow:0 0 0 1px var(--fmb,rgba(0,0,0,.6))}
+.filters button[data-f]:not([data-f=all]){display:inline-flex;align-items:center}
+[data-f=haeoreum]{--fm:var(--f-haeoreum);--fmb:#fff}
+[data-f=contract]{--fm:linear-gradient(135deg,var(--f-contract) 55%,#000 55%);--fmb:#000}
+[data-f=dodam]{--fm:linear-gradient(135deg,var(--f-dodam) 55%,#000 55%);--fmb:#000}
+[data-f=reserve]{--fm:var(--f-reserve)}
+[data-f=agency]{--fm:var(--f-agency)}
+[data-f=etc]{--fm:var(--f-etc)}
+.people li[data-f] .tag{color:var(--muted);border-radius:var(--chip-radius)}
+.people li[data-f] .tag::before{margin-right:0}
+
+/* 인물 카드: 화면 한 칸(CAM 번호). 카드 원본은 자르지 않는다(공통 틀의 1216:832, contain) */
+.people{counter-reset:cam}
+.people li:not([hidden]){counter-increment:cam}
+.pcard .ph::after{content:"CAM " counter(cam,decimal-leading-zero) / "";position:absolute;right:8px;top:8px;padding:.1rem .45rem;font-family:var(--font-label);font-size:.68rem;letter-spacing:.12em;color:#eef0f6;background:rgba(5,8,16,.8);border-radius:var(--chip-radius);pointer-events:none}
+.pcard .ph .go{border-radius:var(--btn-radius)}
+.pcard:hover .ph{border-color:var(--accent2)}
+
+/* 등급 칩: 직함 줄 앞. S만 채우고 나머지는 색 띠 */
+.pcard .role[data-g]::before{
+  content:attr(data-g) / "";display:inline-block;min-width:1.5em;margin-right:.45rem;padding:0 .3rem 0 .35rem;
+  font-family:var(--font-label);font-size:.74rem;line-height:1.45;text-align:center;letter-spacing:0;
+  color:var(--gc);border:1px solid var(--gc);border-left-width:3px;border-radius:var(--chip-radius);vertical-align:.08em}
+.pcard .role[data-g=S]{--gc:var(--g-s)}
+.pcard .role[data-g=A]{--gc:var(--g-a)}
+.pcard .role[data-g=B]{--gc:var(--g-b)}
+.pcard .role[data-g=C]{--gc:var(--g-c)}
+.pcard .role[data-g=D]{--gc:var(--g-d)}
+.pcard .role[data-g=S]::before{background:var(--g-s);color:#1a0307;font-weight:700}
+
+/* 인물 창 */
+dialog.pm{border:var(--frame)}
+.pm .pic img{border:var(--frame)}
+.pm .chips span{border-radius:var(--chip-radius)}
+
+/* 역할·장소·안내 */
+.role-card pre{border-radius:var(--radius);font-family:var(--font-body);border-left:2px solid var(--accent2)}
+.place .area{color:var(--accent2)}
+.manual{border-top-color:rgba(245,164,37,.28)}
+.manual>header .n{display:inline-block;padding:0 .45rem;border:1px solid var(--accent);border-radius:var(--chip-radius)}
+.manual>header .n::before{content:"CH " / ""}
+.steps li::before{border-radius:var(--chip-radius);font-family:var(--font-label)}
+.ladder li,.cmd,.code{border-radius:var(--radius)}
+.cmd code{font-family:var(--font-label)}
+.code{font-family:var(--font-label),monospace}
+.ticks li::before{border-radius:0;width:.45rem;height:.45rem}
+
+/* 근무 일지: 공문 서식 꼴(가는 괘선, 위 머리띠). 꾸밈이고 실제 기관의 문서가 아니다 */
+.form{position:relative;padding:0;border:1px solid rgba(245,164,37,.45);border-radius:2px;background:var(--panel2)}
+.form::before{content:"서식 1호  │  수신: 야간 관제석" / "";display:block;padding:.35rem 1.1rem;font-family:var(--font-label);font-size:.72rem;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid rgba(245,164,37,.45);background:rgba(245,164,37,.06);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.form h4{margin:0;padding:.7rem 1.1rem .55rem;text-align:center;letter-spacing:.08em;border-bottom:3px double rgba(245,164,37,.45)}
+.form dl{gap:0;padding:.2rem 1.1rem .7rem}
+.form dt,.form dd{padding:.45rem 0;border-bottom:1px solid var(--line)}
+.form dt{padding-right:1rem;font-family:var(--font-body)}
+.form dl>:nth-last-child(-n+2){border-bottom:0}
+@media (max-width:640px){
+  .form dt{border-bottom:0;padding-bottom:0}
+  .form dl>dt:nth-last-child(2){border-bottom:0}
+  .form dl>dd:nth-last-child(1){border-bottom:0}
+  .form::before{white-space:normal}
+}
+
+/* 입장 */
+.enter{border-color:rgba(245,164,37,.28)}
+
+/* 글자 대비 표(WCAG 2, 2026-12-09 계산):
+   #eef0f6 / #0b1020 16.6 · #131a2e 15.2 · #1a2340 13.6
+   #98a2ba / #0b1020 7.4 · #131a2e 6.8 · #1a2340 6.1 · 일지 머리띠(판+호박 6%) 5.5 · 주사선 위 7.0
+   #f5a425 / #0b1020 9.2 · #131a2e 8.4 · #1a2340 7.5
+   #3ad0ff / #0b1020 10.5 · #131a2e 9.6 · #1a2340 8.6
+   #b6c2dc / #0b1020 10.6 · #ff6b7f / #0b1020 6.9 · #1a0307 / #ff6b7f 7.2 (S 칩)
+   #1a1003 / #f5a425 9.1 (단추·눌린 거르개)
+   CAM·REC #eef0f6 / rgba(5,8,16,.8) 아래가 흰 그림이어도 10.1 */
