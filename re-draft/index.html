@@ -16,7 +16,6 @@
 document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG'||t.getAttribute('data-gone'))return;t.setAttribute('data-gone','1');var d=document.createElement('div');d.className='imgmiss';var w=t.getAttribute('width'),h=t.getAttribute('height');if(w&&h)d.style.aspectRatio=w+'/'+h;d.textContent=t.getAttribute('data-miss')||'그림 준비 중';d.setAttribute('aria-hidden','true');if(t.classList.contains('em')){t.style.display='none';return;}t.replaceWith(d);},true);</script>
 </head>
 <body>
-<div class="notice">구판을 하고 계신가요? <a href="../gupan/">구판 안내 →</a></div>
 <header class="topbar"><div class="wrap">
 <a class="hub" href="https://quinnlee2001.github.io/"><svg viewBox="0 0 20 24" aria-hidden="true"><path d="M2 23V2.5h13V23M1 23h18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><circle cx="11.6" cy="13" r="1.5" fill="currentColor"/></svg>다른 이야기 보기</a>
 <a class="brand" href="#top">S급 연차 RE<small>NIGHT DESK · CENTRAL BRANCH</small></a>
